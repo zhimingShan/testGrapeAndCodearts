@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ed">
+  <title>我的待办</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="summary">
+      <div>
+        <h1>我的待办</h1>
+        <p id="progress-label" aria-live="polite"></p>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="待办完成进度"></progress>
+    </header>
+    <section aria-label="待办事项">
+      <form id="task-form">
+        <label class="sr-only" for="task-title">待办内容</label>
+        <input id="task-title" placeholder="添加一条待办…" maxlength="80" required>
+        <button class="add" type="submit">添加</button>
+      </form>
+      <div class="filters" aria-label="按状态筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="active" aria-pressed="false">待完成</button>
+        <button type="button" data-filter="completed" aria-pressed="false">已完成</button>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <ul id="tasks"></ul>
+      <p id="storage-error" role="status" hidden>浏览器存储不可用，本次修改仅保留到页面关闭。</p>
+    </section>
+  </main>
+</body>
+</html>
