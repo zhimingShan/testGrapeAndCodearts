@@ -1,0 +1,43 @@
+name: Deploy Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Merge commit SHA to publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Verify branch and commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/master"
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+      - uses: actions/deploy-pages@v4
+        id: publish
